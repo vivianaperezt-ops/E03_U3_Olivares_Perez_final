@@ -13,3 +13,5 @@ La comprobación independiente de ambas integrantes, sus correcciones y la event
 
 ## 2026-12-11
 ChatGPT apoyó instrucciones de ejecución APDL, transcripción de capturas, cálculos de diferencias, elaboración de gráficos y revisión LaTeX. Los resultados APDL proceden de capturas del usuario; no de una ejecución del asistente. Se preparó un barrido APDL suplementario ejecutado por Viviana. ChatGPT procesó los nueve TXT originales y actualizó el informe; no ejecutó MAPDL. Revisar cifras y macros antes de entregar.
+
+ChatGPT apoyó el diagnóstico de la ruta de Python y MAPDL, la creación del entorno virtual, ajuste de memoria de sesion.py y análisis de los resultados. Viviana ejecutó los comandos y el solver local; el asistente verificó CSV, equivalencia, convergencia y sensibilidad, y regeneró el informe. No se atribuye al asistente ejecución del motor.

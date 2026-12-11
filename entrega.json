@@ -5,6 +5,7 @@
     "Viviana Pérez"
   ],
   "url_repositorio": "https://github.com/vivianaperezt-ops/E03_U3_Olivares_Perez_final",
-  "commit": "f9b94d0e965d24c548cf6b2b4b614479a03ef21d",
-  "estado": "APDL GUI: tres mallas y nueve casos verificados; PyMAPDL y equivalencia pendientes. El commit registrado identifica la versión de código y resultados anterior a esta actualización de metadatos."
+  "commit": null,
+  "estado": "APDL y PyMAPDL ejecutados; equivalencia M1, convergencia y nueve casos verificados. Contribuciones y revisión general registradas. Pendiente publicar esta versión y registrar su SHA completo.",
+  "commit_anterior_APDL": "f9b94d0e965d24c548cf6b2b4b614479a03ef21d"
 }

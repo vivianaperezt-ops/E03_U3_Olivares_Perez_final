@@ -2,7 +2,7 @@
 **Almendra Olivares y Viviana Pérez** · Herramientas Computacionales, USACH.
 
 ## Estado del proyecto
-La referencia analítica se ejecutó para nueve combinaciones de carga y módulo. Pasaron las ocho pruebas de geometría, carga y referencia. En esta versión el lanzador no encontró el ejecutable MAPDL. La campaña inicial PyMAPDL quedó sin resultados. Posteriormente se resolvieron tres mallas en APDL GUI; véase actualización al final. Fecha y diagnóstico en BITACORA.md. El informe refleja ese estado.
+Campaña completa APDL y PyMAPDL ejecutada el 11-12-2026. Las cinco comparaciones M1 cumplen; M2 seleccionada y nueve casos satisfactorios. Se conservan los intentos fallidos y la evidencia APDL GUI.
 
 ## Reproducir en VS Code
 1. Extraer el ZIP en una carpeta nueva y abrir en VS Code la carpeta con este README. Seleccionar Python del laboratorio, con licencia y motor Ansys Mechanical APDL instalados. Para un entorno local de Windows usar los siguientes comandos en la terminal. En Linux sustituir el intérprete por .venv/bin/python.
@@ -37,4 +37,7 @@ La referencia analítica se ejecutó para nueve combinaciones de carga y módulo
 - Cada carpeta de ejecución identifica sus registros. El entorno Python de preparación está en requirements-lock.txt. Las versiones del laboratorio se guardan al iniciar el motor. El cuestionario y la microdefensa se entregan individualmente según las instrucciones de Moodle.
 
 ## Actualización 11-12-2026
-Campaña APDL GUI: M1–M3 y P11–P33 completados. Evidencia en salidas/evidencia_apdl_20261211; los nueve TXT originales están en barrido_original. Ejecutar `python src/postproceso_apdl_gui.py` y `python src/sensibilidad_apdl_gui.py` para regenerar tablas, verificaciones y figuras APDL. El pipeline PyMAPDL original conserva sus fallos y no debe confundirse con esta campaña. El barrido APDL se reproduce desde apdl con barrido_apdl.mac o las macros individuales P11–P33; P32 se ejecutó individualmente. Pendiente: equivalencia y ejecución PyMAPDL, registro de contribuciones y commit final. Conservar logs nativos si están disponibles.
+Campaña APDL GUI: M1–M3 y P11–P33 completados. Evidencia en salidas/evidencia_apdl_20261211; los nueve TXT originales están en barrido_original. Ejecutar `python src/postproceso_apdl_gui.py` y `python src/sensibilidad_apdl_gui.py` para regenerar tablas, verificaciones y figuras APDL. El pipeline PyMAPDL original conserva sus fallos y no debe confundirse con esta campaña. El barrido APDL se reproduce desde apdl con barrido_apdl.mac o las macros individuales P11–P33; P32 se ejecutó individualmente. PyMAPDL y equivalencia completados posteriormente; se registró la revisión general de ambas integrantes en BITACORA.md; falta publicar y registrar el commit de esta versión. Conservar logs nativos si están disponibles.
+
+## Ejecución PyMAPDL exitosa
+Python 3.12.11, PyMAPDL 0.74.1, MAPDL 26.1. El lanzador usa nproc=1, ram=256, -smp -db 64 y start_timeout=120 debido a memoria disponible limitada. Registros exitosos: apdl_20261211_104010_978564, convergencia_20261211_104027_134238 y parametrico_20261211_104046_709808. Los binarios voluminosos se excluyen del ZIP.
