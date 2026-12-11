@@ -1,0 +1,4 @@
+ENTREGA: PDF y ZIP en Moodle. No adjuntar instalador ANSYS.
+Incluye tres mallas y nueve casos APDL GUI, resultados originales, CSV, gráficos, fuentes LaTeX y códigos.
+Pendiente obligatorio: ejecución PyMAPDL y equivalencia; revisión cruzada de integrantes; actualizar GitHub y registrar SHA completo del commit publicado en entrega.json. Adjuntar logs nativos si disponibles.
+Para reproducir postproceso APDL: python src/postproceso_apdl_gui.py y python src/sensibilidad_apdl_gui.py.
