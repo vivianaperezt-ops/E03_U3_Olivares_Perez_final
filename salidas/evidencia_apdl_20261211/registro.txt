@@ -1,0 +1,3 @@
+2026-12-11, ANSYS Mechanical APDL Student 2026 R1, Windows. M1/M2/M3 resueltas en interfaz grafica local por Viviana; salidas transcritas de capturas *STATUS adjuntas. Reacciones con precision mostrada. No se dispone del log nativo completo. M2/M3: macros reconstruidas a partir del original cambiando NX, NYM, NYC. PyMAPDL no ejecutado en esta campana.
+
+2026-12-11: nueve TXT de sensibilidad recibidos de Viviana; P32 ejecutado individualmente. 54 controles aprobados.

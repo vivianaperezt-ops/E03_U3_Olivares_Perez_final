@@ -1,0 +1,10 @@
+! Ejecutar desde carpeta apdl. Revisar avisos y resultados individuales.
+/INPUT,P11,mac
+/INPUT,P12,mac
+/INPUT,P13,mac
+/INPUT,P21,mac
+/INPUT,P22,mac
+/INPUT,P23,mac
+/INPUT,P31,mac
+/INPUT,P32,mac
+/INPUT,P33,mac

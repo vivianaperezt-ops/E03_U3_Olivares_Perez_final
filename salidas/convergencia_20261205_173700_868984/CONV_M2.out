@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/2f316688bfcf/proyecto/Olivares_Perez/src/estudio.py", line 47, in main
+    raise RuntimeError(f"Inicio de MAPDL: {startup_error}")
+RuntimeError: Inicio de MAPDL: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line

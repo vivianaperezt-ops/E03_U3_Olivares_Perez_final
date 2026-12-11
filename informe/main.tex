@@ -1,0 +1,66 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,url}
+\renewcommand{\refname}{Referencias}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Respuesta de una viga bicapa de madera y hormigón}
+\author{Almendra Olivares y Viviana Pérez\\[3pt]
+\normalsize Herramientas Computacionales --- Universidad de Santiago de Chile}
+\date{Evaluación 3 --- Unidad 3}
+\begin{document}
+\maketitle
+\section*{Modelo y magnitudes de comparación}
+Se estudia cuánto cambia la flecha de una viga simplemente apoyada al variar la carga o la rigidez de su capa superior. La luz es de 5000 mm y el ancho común es de 200 mm. La madera ocupa los primeros 300 mm desde la cara inferior ($E_m=10\,000$ MPa, $\nu_m=0{,}30$) y el hormigón los 100 mm superiores ($E_c=30\,000$ MPa en el caso base, $\nu_c=0{,}20$). Se supone adherencia perfecta, elasticidad lineal y pequeñas deformaciones. La isotropía efectiva simplifica el comportamiento direccional de la madera. Se omiten peso propio, fisuración y deslizamiento.
+
+El continuo usa cuadriláteros PLANE182 en tensión plana con espesor. KEYOPT(1)=2 activa la formulación de deformación mejorada y KEYOPT(3)=3 incorpora el espesor asignado mediante la constante real \cite{plane182}. Las capas comparten los nodos de $y=300$ mm. En $(0,0)$ se fijan $u_x$ y $u_y$; en $(5000,0)$ solo se fija $u_y$, permitiendo el movimiento horizontal. Sobre el borde superior se distribuye $q=8$ N/mm hacia abajo. Para una separación $\Delta x$, cada nodo interior recibe $-q\Delta x$ y cada extremo la mitad.
+
+\section*{Referencia independiente}
+Para cada capa $i$, $A_i=bh_i$, $y_i$ es la altura de su centro e $I_i=bh_i^3/12$. La compatibilidad longitudinal de las capas y el equilibrio de fuerzas dan
+\[
+ \bar y=\frac{\sum E_iA_i y_i}{\sum E_iA_i}=250\ {\rm mm},\qquad
+ D=\sum E_i[I_i+A_i(y_i-\bar y)^2]=1{,}70\times10^{13}\ {\rm N\,mm^2}.
+\]
+El momento en el centro es $qL^2/8=25\times10^6$ N\,mm. De $u_y=-5qL^4/(384D)$ resulta $-3{,}830$ mm. Las reacciones valen $qL/2=20$ kN por apoyo. Con tracción positiva, $\sigma_{x,i}=E_i(qL^2/8)(\bar y-y)/D$ da $+1{,}471$ MPa en la madera ($y=150$ mm) y $-4{,}412$ MPa en el hormigón ($y=350$ mm). La teoría de viga supone secciones planas y omite deformación por cortante. El continuo 2D puede captar esta deformación y los efectos locales de apoyos puntuales.
+
+\newpage
+\section*{Correspondencia y verificación}
+\begin{tabular}{@{}p{2.8cm}p{5.6cm}p{6.5cm}@{}}\toprule
+Bloque & APDL & PyMAPDL \\ \midrule
+Propiedades & ET, KEYOPT, R y MP fijan elemento, ancho y propiedades. & \texttt{propiedades} define ambos materiales y activa tipo y constante real.\\
+Contorno y carga & D fija tres grados de libertad. F asigna la fuerza tributaria. & \texttt{contorno\_y\_carga} recorre la lista de fuerzas superiores y aplica los mismos apoyos.\\
+Recuperación & SET,LAST y *GET recuperan UY, RF y SX. ESEL selecciona cada material. & \texttt{extraer} consulta los mismos nodos con \texttt{get\_value}. Las tensiones se recuperan en ejes globales por material.\\ \bottomrule
+\end{tabular}
+
+La flecha se extrae en $(2500,0)$ mm. Ambas tensiones se consultan en $x=2500$ mm, lejos de los apoyos. Las tres discretizaciones conservan esos puntos y la interfaz. La tabla registra las salidas APDL de la interfaz gráfica, transcritas de capturas de \texttt{*STATUS}. No son resultados PyMAPDL.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Malla & Elem. & $u_y$ (mm) & $R_A$ (N) & $R_B$ (N) & $\sigma_m$ (MPa) & $\sigma_c$ (MPa)\\ \midrule
+\input{tabla.tex}
+\end{tabular}
+\end{center}
+\begin{center}\includegraphics[width=.90\linewidth]{figures/convergencia.pdf}\\
+Figura 1. Respuesta central por malla en el caso base.\end{center}
+
+La distribución nodal suma $-40\,000$ N en las tres mallas. El ensayo de conectividad comprueba área, orientación e interfaz compartida. Las ocho pruebas de geometría, cargas y referencia pasaron. El equilibrio del modelo resuelto exige $100|R_A+R_B-qL|/|qL|\leq0{,}1\%$. Para comparar las dos interfaces en M1 se adopta una diferencia relativa máxima de $10^{-4}\%$ en cada salida.
+
+La selección de malla usa $100|Q_{M3}-Q_{M2}|/|Q_{M3}|$, con límites de 2\% en flecha y 5\% en cada tensión. Para referencias cercanas a cero se usa diferencia absoluta: $10^{-8}$ mm o MPa y $10^{-5}$ N. Las tres mallas tienen desequilibrio de 0\% a la precisión mostrada. Los cambios M2--M3 son 0,394\% en flecha, 0,027\% en madera y 0,026\% en hormigón. Se selecciona M2 para APDL: cumple los umbrales y reduce 75\% los elementos respecto de M3. La flecha M2 excede la referencia de viga en 3,1\%; esta discrepancia es descriptiva.
+
+\newpage
+\section*{Sensibilidad e interpretación}
+\begin{center}\includegraphics[width=.96\linewidth]{figures/sensibilidad.pdf}\\
+Figura 2. Flecha central para las nueve combinaciones de $q$ y $E_c$.\end{center}
+El barrido APDL en M2 produjo los nueve casos; los TXT originales y los CSV se conservan en la carpeta de evidencia. Para $E_c=30$ GPa, aumentar $q$ de 6,4 a 9,6 N/mm aumenta la flecha de 3,159 a 4,738 mm (50\%). Las reacciones y tensiones también escalan con la carga: los 45 controles de proporcionalidad cumplen 0,001\%, y los nueve controles de equilibrio cumplen 0,1\%. El caso P22 reproduce M2.
+
+A $q=8$ N/mm, aumentar $E_c$ de 24 a 36 GPa reduce la flecha de 4,302 a 3,697 mm (14,06\%). La tracción en madera aumenta de 1,423 a 1,494 MPa y la compresión del hormigón de 4,278 a 4,491 MPa en magnitud. El eje neutro analítico sube de 238,89 a 259,09 mm; cambian la curvatura y las distancias al eje neutro. Las reacciones permanecen en 20 kN. Se recomienda M2 para este estudio APDL por su equilibrio entre costo y precisión; incrementar $E_c$ reduce la flecha, pero no necesariamente las tensiones. No se demuestra seguridad estructural.
+
+\textbf{Alcance.} Se resolvieron las tres mallas y los nueve casos en APDL Student 2026 R1. El postproceso de los TXT es reproducible mediante \texttt{src/sensibilidad\_apdl\_gui.py}. El inicio original de PyMAPDL falló al detectar el motor; la equivalencia entre interfaces y la ejecución automatizada PyMAPDL siguen sin comprobarse. La discrepancia con Euler--Bernoulli puede incluir cortante y efectos locales de apoyos; conviene variar estas hipótesis por separado.
+
+Para validar el sistema real se propone cargar una viga de iguales dimensiones en el rango elástico, medir flecha en el centro con un transductor y registrar el asentamiento de ambos apoyos. Comparar la pendiente carga--flecha corregida con la predicha permitiría contrastar la rigidez global. Esta medición queda propuesta.
+
+\textbf{Uso de IA.} Se utilizó ChatGPT como apoyo para comprender la actividad, implementar código, transcribir y verificar resultados APDL, y actualizar el informe.
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}

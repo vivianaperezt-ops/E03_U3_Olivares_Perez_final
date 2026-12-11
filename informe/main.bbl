@@ -1,0 +1,10 @@
+\begin{thebibliography}{1}
+
+\bibitem{plane182}
+{Ansys}.
+\newblock {PLANE182}: 2-d 4-node structural solid.
+\newblock Mechanical APDL Element Reference, Release 2026 R1, 2026.
+\newblock
+  \url{https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/ans_elem/Hlp_E_PLANE182.html}.
+
+\end{thebibliography}

@@ -1,0 +1,10 @@
+caso,variable,error_pct,limite_pct,cumple
+M1,equilibrio,0.0,0.1,True
+M2,equilibrio,0.0,0.1,True
+M3,equilibrio,0.0,0.1,True
+M1-M2,u_c_mm,0.44874223304572225,2,True
+M1-M2,sx_m_MPa,0.10720250569429764,5,True
+M1-M2,sx_c_MPa,0.10547113913204664,5,True
+M2-M3,u_c_mm,0.3938762492446894,2,True
+M2-M3,sx_m_MPa,0.026823794256083066,5,True
+M2-M3,sx_c_MPa,0.02639480418467462,5,True

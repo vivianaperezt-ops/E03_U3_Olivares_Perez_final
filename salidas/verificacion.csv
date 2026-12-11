@@ -1,0 +1,27 @@
+caso,prueba,valor,referencia,tolerancia,unidad,cumple,observacion
+M1,resultante de entrada,-40000.0,-40000.0,1e-05,N,sí,Integración discreta antes de resolver
+M2,resultante de entrada,-40000.0,-40000.0,1e-05,N,sí,Integración discreta antes de resolver
+M3,resultante de entrada,-40000.0,-40000.0,1e-05,N,sí,Integración discreta antes de resolver
+CONV_M1,ejecución,,,,,sin evaluar,RuntimeError: Inicio de MAPDL: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line
+CONV_M2,ejecución,,,,,sin evaluar,RuntimeError: Inicio de MAPDL: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line
+CONV_M3,ejecución,,,,,sin evaluar,RuntimeError: Inicio de MAPDL: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line
+M1-M2,u_c_mm,,,2,%,sin evaluar,Faltan resultados de malla
+M1-M2,sx_m_MPa,,,5,%,sin evaluar,Faltan resultados de malla
+M1-M2,sx_c_MPa,,,5,%,sin evaluar,Faltan resultados de malla
+M2-M3,u_c_mm,,,2,%,sin evaluar,Faltan resultados de malla
+M2-M3,sx_m_MPa,,,5,%,sin evaluar,Faltan resultados de malla
+M2-M3,sx_c_MPa,,,5,%,sin evaluar,Faltan resultados de malla
+M1,APDL/PyMAPDL u_c_mm,,,0.0001,%,sin evaluar,Faltan salidas de una o ambas interfaces
+M1,APDL/PyMAPDL RAy_N,,,0.0001,%,sin evaluar,Faltan salidas de una o ambas interfaces
+M1,APDL/PyMAPDL RBy_N,,,0.0001,%,sin evaluar,Faltan salidas de una o ambas interfaces
+M1,APDL/PyMAPDL sx_m_MPa,,,0.0001,%,sin evaluar,Faltan salidas de una o ambas interfaces
+M1,APDL/PyMAPDL sx_c_MPa,,,0.0001,%,sin evaluar,Faltan salidas de una o ambas interfaces
+P11,barrido,,,,,sin evaluar,Sin ejecución del barrido en malla justificada
+P12,barrido,,,,,sin evaluar,Sin ejecución del barrido en malla justificada
+P13,barrido,,,,,sin evaluar,Sin ejecución del barrido en malla justificada
+P21,barrido,,,,,sin evaluar,Sin ejecución del barrido en malla justificada
+P22,barrido,,,,,sin evaluar,Sin ejecución del barrido en malla justificada
+P23,barrido,,,,,sin evaluar,Sin ejecución del barrido en malla justificada
+P31,barrido,,,,,sin evaluar,Sin ejecución del barrido en malla justificada
+P32,barrido,,,,,sin evaluar,Sin ejecución del barrido en malla justificada
+P33,barrido,,,,,sin evaluar,Sin ejecución del barrido en malla justificada
